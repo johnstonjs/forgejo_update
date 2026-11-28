@@ -71,6 +71,7 @@ if [ $NEW_VER != $CUR_VER ]; then
   binbase="https://codeberg.org/forgejo/forgejo/releases/download/v${NEW_VER}/"
   binurl="https://codeberg.org/forgejo/forgejo/releases/download/v${NEW_VER}/${binname}.xz"
   echo "Downloading $binurl..."
+  mkdir -p $TMP_DIR
   cd "$TMP_DIR"
   ( cd $TMP_DIR && curl --connect-timeout 10 --silent --show-error --fail --location -O "$binurl" )
 
