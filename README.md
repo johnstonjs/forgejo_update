@@ -10,22 +10,23 @@ Place in an appropriate location on local host and execute on schedule via cron.
 ### systemd times
 
 systemd timers have adventages over cron like run even when the server wenth temperarely down
-for the timer add 
+for the timer add
 ```systemd
-    [service]
-    ExecStart="path to forgejo update script"
-    Type=oneshot
+[service]
+ExecStart="path to forgejo update script"
+Type=oneshot
 ```
 to `/etc/systemd/system/update_forgejo.service` and
 ```systemd
-    [timer]
-    OnCalendar="time to run updatescript"
-    Persistant=true
+[timer]
+OnCalendar="time to run updatescript"
+Persistant=true
 
-    [install]
-    WantedBy=timers.target
+[install]
+WantedBy=timers.target
 ```
 to `/etc/systemd/system/update_forgeje.timer`
+
 to start run `sudo systemctl enable --now update_forgeje.timer`
 
 ## Dependencies
